@@ -319,6 +319,29 @@ footer {
     background-color: #330000;
 }
 
+.home-social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 30px;
+}
+
+.home-social-label {
+    letter-spacing: 1px;
+    color: #555;
+}
+
+.home-social a {
+    color: #6a0707;
+    line-height: 0;
+    transition: color 0.2s ease;
+}
+
+.home-social a:hover {
+    color: #330000;
+}
+
 @media (max-width: 768px) {
     .home-content {
         padding: 20px 0;
