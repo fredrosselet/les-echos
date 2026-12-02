@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Echos - Contact</title>
+    <meta name="description" content="Contactez Les Echos pour un engagement, une question ou un projet de collaboration.">
+    <link rel="canonical" href="https://lesechosmusic.com/fr/contact/">
+    <link rel="alternate" hreflang="en" href="https://lesechosmusic.com/contact/">
+    <link rel="alternate" hreflang="fr" href="https://lesechosmusic.com/fr/contact/">
+    <link rel="alternate" hreflang="x-default" href="https://lesechosmusic.com/contact/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="Les Echos - Contact">
+    <meta property="og:description" content="Contactez Les Echos pour un engagement, une question ou un projet de collaboration.">
+    <meta property="og:url" content="https://lesechosmusic.com/fr/contact/">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <a class="header-logo" href="../media/"><img src="../../assets/images/logo.png" alt="Les Echos" width="300" height="297"></a>
+        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav>
+            <ul id="site-nav">
+                <li><a href="../media/">MÉDIAS</a></li>
+                <li><a href="../about/">À PROPOS</a></li>
+                <li><a href="../concerts/">AGENDA</a></li>
+                <li><a href="../contact/">CONTACT</a></li>
+                <li class="lang-switch"><a href="../../contact/" hreflang="en" lang="en">EN</a><span class="lang-sep">|</span><span aria-current="true">FR</span></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main>
+    <div class="contact-content">
+        <h1 class="sr-only">Contact</h1>
+        <form id="contact-form">
+            <input type="hidden" name="access_key" value="061ca041-07e9-438d-af1f-0b80d8b38d9c">
+            <input type="checkbox" name="botcheck" style="display: none;">
+
+            <label for="name">Nom&nbsp;:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">E-mail&nbsp;:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Message&nbsp;:</label>
+            <textarea id="message" name="message" rows="4" maxlength="500" required></textarea>
+
+            <button type="submit">Envoyer</button>
+            <p id="contact-status"></p>
+        </form>
+    </div>
+</main>
+<script src="../../assets/js/contact.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<footer>
+    <p>&copy; 2026 Ensemble Les Echos</p>
+</footer>
+</body>
+</html>

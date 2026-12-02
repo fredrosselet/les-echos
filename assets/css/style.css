@@ -72,6 +72,7 @@ nav ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: baseline;
     gap: 20px;
 }
 
@@ -81,6 +82,32 @@ nav ul li a {
     padding: 0.5rem 1rem;
     font-size: 22px;
     letter-spacing: 1px;
+}
+
+.lang-switch {
+    display: flex;
+    align-items: baseline;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.lang-switch span[aria-current] {
+    padding: 0.5rem 0.4rem;
+    font-weight: bold;
+}
+
+.lang-switch a {
+    font-size: 18px;
+    padding: 0.5rem 0.4rem;
+    opacity: 0.75;
+}
+
+.lang-switch a:hover {
+    opacity: 1;
+}
+
+.lang-sep {
+    opacity: 0.5;
 }
 
 nav ul li a:hover {

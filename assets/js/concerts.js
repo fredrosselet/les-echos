@@ -20,7 +20,10 @@
     var concerts = Array.prototype.slice.call(document.querySelectorAll('.concert'));
 
     // Add a calendar tile (month + day) to each concert, built from data-date.
-    var months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    var isFrench = document.documentElement.lang === 'fr';
+    var months = isFrench
+        ? ['JANV', 'FÉVR', 'MARS', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛT', 'SEPT', 'OCT', 'NOV', 'DÉC']
+        : ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
     concerts.forEach(function (c) {
         var parts = c.dataset.date.split('-');
         var tile = document.createElement('div');
