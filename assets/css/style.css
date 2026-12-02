@@ -32,6 +32,7 @@ body {
 header {
     position: sticky;
     top: 0;
+    z-index: 100;
     width: 100%;
     background-color: white;
 }
@@ -56,6 +57,16 @@ header a {
     color: white;
 }
 
+.header-logo {
+    display: block;
+    line-height: 0;
+}
+
+.header-logo img {
+    width: auto;
+    height: 130px;
+}
+
 nav ul {
     list-style: none;
     display: flex;
@@ -68,6 +79,8 @@ nav ul li a {
     color: white;
     text-decoration: none;
     padding: 0.5rem 1rem;
+    font-size: 22px;
+    letter-spacing: 1px;
 }
 
 nav ul li a:hover {
@@ -118,6 +131,10 @@ a {
         padding: 1rem 1.5rem;
     }
 
+    .header-logo img {
+        height: 100px;
+    }
+
     .nav-toggle {
         display: flex;
     }
@@ -141,6 +158,33 @@ a {
 
     nav ul.nav-open {
         display: flex;
+    }
+}
+
+/* Tablets and small laptops: tighter header so the nav stays on one line */
+@media (min-width: 769px) and (max-width: 1100px) {
+    .header-content {
+        padding: 1rem 2rem;
+    }
+
+    nav ul {
+        gap: 4px;
+    }
+
+    nav ul li a {
+        font-size: 20px;
+    }
+}
+
+/* Short screens (e.g. phones in landscape): keep the sticky header small */
+@media (max-height: 500px) {
+    .header-content {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .header-logo img {
+        height: 60px;
     }
 }
 
@@ -341,6 +385,156 @@ footer {
     .about-image-and-credit {
         float: none;
         margin: 0 0 20px 0;
+    }
+}
+
+/* Concerts page */
+.concerts-content {
+    width: 100%;
+    max-width: 700px;
+    margin-top: 30px;
+}
+
+.concerts-content section {
+    margin-bottom: 40px;
+}
+
+.concerts-content h2 {
+    margin-bottom: 1rem;
+}
+
+.concert {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.concert-details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.concert p {
+    margin: 0;
+}
+
+.concert-calendar {
+    position: relative;
+    flex: 0 0 90px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border: 1px solid #ddd;
+    line-height: 1;
+}
+
+.concert-calendar-month {
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #6a0707;
+}
+
+.concert-calendar-day {
+    font-size: 40px;
+    color: #333;
+}
+
+.concert-past .concert-calendar-month,
+.concert-past .concert-calendar-day {
+    color: #aaa;
+}
+
+/* Diagonal strike-through on past dates */
+.concert-past .concert-calendar::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    background: linear-gradient(to top right,
+        transparent calc(50% - 1px),
+        #000 calc(50% - 1px),
+        #000 calc(50% + 1px),
+        transparent calc(50% + 1px));
+}
+
+.concert-date {
+    font-weight: bold;
+}
+
+.concert-venue {
+    font-size: 22px;
+}
+
+.concert-venue a,
+.concert-tickets a {
+    color: #6a0707;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.concert-venue a:hover,
+.concert-tickets a:hover {
+    color: #330000;
+}
+
+.concert .sep {
+    display: inline-block;
+    margin: 0 0.5em 0 0;
+}
+
+.concert-address {
+    color: #555;
+}
+
+.concert-program {
+    font-style: italic;
+}
+
+.concert-past {
+    color: #777;
+}
+
+.concert-past .concert-tickets {
+    display: none;
+}
+
+.concert-empty {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .concerts-content {
+        margin-top: 10px;
+    }
+
+    .concert {
+        gap: 1rem;
+    }
+
+    .concert-calendar {
+        flex-basis: 64px;
+        height: 64px;
+    }
+
+    .concert-calendar-month {
+        font-size: 16px;
+    }
+
+    .concert-calendar-day {
+        font-size: 28px;
+    }
+
+    .concert-past .concert-calendar::after {
+        inset: 10px;
+    }
+
+    .concert-venue {
+        font-size: 20px;
     }
 }
 
