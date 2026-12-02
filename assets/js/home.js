@@ -26,6 +26,9 @@
             if (!upcoming.length) return;
 
             var concert = document.importNode(upcoming[0], true);
+            // Keep the home page short: no program (composers and pieces).
+            var program = concert.querySelector('.concert-program');
+            if (program) program.remove();
             var parts = concert.dataset.date.split('-');
 
             var tile = document.createElement('div');

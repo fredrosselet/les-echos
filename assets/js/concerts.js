@@ -50,6 +50,23 @@
         pastList.appendChild(c);
     });
 
+    // If every upcoming concert has the same program, show it once above the dates.
+    var programs = upcoming.map(function (c) {
+        var p = c.querySelector('.concert-program');
+        return p ? p.innerHTML.trim() : '';
+    });
+    var shared = upcoming.length > 1 && programs[0] !== '' &&
+        programs.every(function (html) { return html === programs[0]; });
+    if (shared) {
+        var sharedProgram = document.createElement('p');
+        sharedProgram.className = 'concert-program upcoming-program';
+        sharedProgram.innerHTML = programs[0];
+        upcomingList.parentNode.insertBefore(sharedProgram, upcomingList);
+        upcoming.forEach(function (c) {
+            c.querySelector('.concert-program').hidden = true;
+        });
+    }
+
     emptyMessage.hidden = upcoming.length > 0;
     pastSection.hidden = past.length === 0;
 })();

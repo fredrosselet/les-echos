@@ -439,6 +439,18 @@ footer {
     text-align: justify;
 }
 
+.about-website {
+    display: block;
+    margin-top: 0.5rem;
+    text-align: left;
+    color: #6a0707;
+    transition: color 0.2s ease;
+}
+
+.about-website:hover {
+    color: #330000;
+}
+
 @media (max-width: 768px) {
     .about-content {
         margin-top: 20px;
@@ -532,6 +544,7 @@ footer {
 
 .concert-date {
     font-weight: bold;
+    font-size: 22px;
 }
 
 .concert-venue {
@@ -550,17 +563,38 @@ footer {
     color: #330000;
 }
 
-.concert .sep {
+.sep {
     display: inline-block;
-    margin: 0 0.5em 0 0;
+    margin: 0 0.3em 0 0;
 }
 
 .concert-address {
     color: #555;
 }
 
-.concert-program {
-    font-style: italic;
+.concert .concert-program {
+    margin: 0.25rem 0;
+}
+
+/* Program shared by all upcoming concerts, shown once above the list */
+.upcoming-program {
+    margin-bottom: 0.5rem;
+}
+
+/* Each further composer in a program starts on a new line */
+.program-composer {
+    display: block;
+    margin-top: 0.4rem;
+}
+
+.program-composer:first-child {
+    margin-top: 0;
+}
+
+/* Indented line for each piece in a program */
+.program-work {
+    display: block;
+    padding-left: 2em;
 }
 
 .concert-past {
@@ -602,6 +636,10 @@ footer {
     }
 
     .concert-venue {
+        font-size: 20px;
+    }
+
+    .concert-date {
         font-size: 20px;
     }
 }
