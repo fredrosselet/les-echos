@@ -332,6 +332,11 @@ footer {
     color: #555;
 }
 
+.home-social-links {
+    display: flex;
+    gap: 1.25rem;
+}
+
 .home-social a {
     color: #6a0707;
     line-height: 0;
