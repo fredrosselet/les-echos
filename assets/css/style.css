@@ -575,6 +575,12 @@ footer {
     font-size: 22px;
 }
 
+.concert .concert-title,
+.upcoming-title {
+    margin-top: 0.25rem;
+    font-size: 20px;
+}
+
 .concert-venue {
     font-size: 22px;
 }

@@ -65,6 +65,21 @@
         upcoming.forEach(function (c) {
             c.querySelector('.concert-program').hidden = true;
         });
+
+        // Same for the concert title, if every upcoming concert has the same one.
+        var titles = upcoming.map(function (c) {
+            var t = c.querySelector('.concert-title');
+            return t ? t.innerHTML.trim() : '';
+        });
+        if (titles[0] !== '' && titles.every(function (html) { return html === titles[0]; })) {
+            var sharedTitle = document.createElement('p');
+            sharedTitle.className = 'concert-title upcoming-title';
+            sharedTitle.innerHTML = titles[0];
+            upcomingList.parentNode.insertBefore(sharedTitle, sharedProgram);
+            upcoming.forEach(function (c) {
+                c.querySelector('.concert-title').hidden = true;
+            });
+        }
     }
 
     emptyMessage.hidden = upcoming.length > 0;
